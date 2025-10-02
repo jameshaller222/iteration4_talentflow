@@ -1,64 +1,90 @@
-import React from 'react'
-import { useUser } from '../../contexts/UserContext'
+import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUserTie, faUser, faShuffle, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import { useUser } from '../../contexts/UserContext';
+import './RoleSwitcher.css';
+
+const roleOptions = [
+  {
+    value: 'admin',
+    label: 'Admin Console',
+    description: 'Manage openings, candidates, and assessments.',
+    icon: faUserTie
+  },
+  {
+    value: 'candidate',
+    label: 'Candidate View',
+    description: 'Browse jobs, track applications, and take assessments.',
+    icon: faUser
+  }
+];
 
 const RoleSwitcher = () => {
-  const { user, switchRole } = useUser()
+  const { user, switchRole } = useUser();
+  const [expanded, setExpanded] = useState(true);
 
-  if (!user) return null
+  if (!user) return null;
+
+  const handleSwitch = (value) => {
+    if (user.role !== value) {
+      switchRole(value);
+    }
+  };
 
   return (
-    <div style={{
-      position: 'fixed',
-      top: '20px',
-      right: '20px',
-      background: 'white',
-      border: '1px solid #ddd',
-      borderRadius: '8px',
-      padding: '1rem',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-      zIndex: 1001,
-      minWidth: '200px'
-    }}>
-      <div style={{ marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: '600' }}>
-        Demo Role Switcher
-      </div>
-      <div style={{ marginBottom: '1rem', fontSize: '0.8rem', color: '#666' }}>
-        Current: {user.role === 'admin' ? '⚙️ Admin' : '👤 Candidate'}
-      </div>
-      <div style={{ display: 'flex', gap: '0.5rem' }}>
-        <button
-          onClick={() => switchRole('admin')}
-          style={{
-            background: user.role === 'admin' ? '#007bff' : '#f8f9fa',
-            color: user.role === 'admin' ? 'white' : '#333',
-            border: '1px solid #ddd',
-            padding: '6px 12px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            fontSize: '0.8rem',
-            flex: 1
-          }}
-        >
-          Admin
-        </button>
-        <button
-          onClick={() => switchRole('candidate')}
-          style={{
-            background: user.role === 'candidate' ? '#007bff' : '#f8f9fa',
-            color: user.role === 'candidate' ? 'white' : '#333',
-            border: '1px solid #ddd',
-            padding: '6px 12px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            fontSize: '0.8rem',
-            flex: 1
-          }}
-        >
-          Candidate
-        </button>
-      </div>
-    </div>
-  )
-}
+    <aside className={`role-switcher ${expanded ? 'role-switcher--open' : ''}`} aria-live="polite">
+      <button
+        type="button"
+        className="role-switcher__toggle"
+        onClick={() => setExpanded((state) => !state)}
+        aria-expanded={expanded}
+      >
+        <FontAwesomeIcon icon={faShuffle} aria-hidden="true" />
+        <span>{expanded ? 'Hide role switcher' : 'Switch viewing role'}</span>
+      </button>
 
-export default RoleSwitcher
+      <div className="role-switcher__panel" role="group" aria-label="Select a viewing role">
+        <header className="role-switcher__header">
+          <span className="role-switcher__eyebrow">Demo mode</span>
+          <h2 className="role-switcher__title">Choose how you explore TalentFlow</h2>
+          <p className="role-switcher__subtitle">
+            You are currently viewing the product as <strong>{user.role === 'admin' ? 'an HR admin' : 'a candidate'}</strong>.
+          </p>
+        </header>
+
+        <div className="role-switcher__options">
+          {roleOptions.map((option) => {
+            const isActive = user.role === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                className={`role-switcher__option ${isActive ? 'role-switcher__option--active' : ''}`}
+                onClick={() => handleSwitch(option.value)}
+                aria-pressed={isActive}
+              >
+                <div className="role-switcher__option-icon">
+                  <FontAwesomeIcon icon={option.icon} aria-hidden="true" />
+                </div>
+                <div className="role-switcher__option-body">
+                  <div className="role-switcher__option-heading">
+                    <span className="role-switcher__option-label">{option.label}</span>
+                    {isActive && (
+                      <span className="role-switcher__option-active">
+                        <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
+                        Active
+                      </span>
+                    )}
+                  </div>
+                  <p className="role-switcher__option-description">{option.description}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
+  );
+};
+
+export default RoleSwitcher;
