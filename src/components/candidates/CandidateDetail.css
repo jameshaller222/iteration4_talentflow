@@ -11,16 +11,17 @@
 .profile-meta-item { display: flex; flex-direction: column; gap: 4px; }
 .profile-meta-label { font-size: 0.8rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.04em; }
 .profile-meta-value { font-weight: 500; color: #212529; }
-.profile-section-heading { font-weight: 600; font-size: 1rem; }
+.profile-panel-title { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; }
+.profile-section-heading { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
 .skill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .skill-chip { background: #e9ecef; padding: 4px 8px; border-radius: 999px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; }
 .skill-remove-button { background: none; border: none; cursor: pointer; font-size: 0.85rem; line-height: 1; padding: 0; }
 .skill-empty-state { font-size: 0.9rem; color: #6c757d; }
 .skill-input-row { margin-top: 10px; display: flex; gap: 8px; }
 .skill-input-field { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 8px; }
-.profile-notes-panel { display: flex; flex-direction: column; gap: 8px; }
-.notes-editor { width: 100%; min-height: 120px; border: 1px solid #ddd; border-radius: 8px; padding: 8px; }
-.notes-actions { display: flex; justify-content: flex-end; }
+.profile-notes-panel { display: flex; flex-direction: column; }
+.notes-editor { width: 100%; min-height: 120px; border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-top: 8px; }
+.notes-actions { margin-top: 8px; display: flex; justify-content: flex-end; }
 .quick-actions-list { display: flex; flex-direction: column; gap: 0.5rem; }
 .quick-actions-list .btn { width: 100%; }
 .assessment-score-row { display: flex; justify-content: space-between; align-items: center; }
